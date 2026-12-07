@@ -1,3 +1,6 @@
+[![Python tests](https://github.com/AlCaOV/OOP/actions/workflows/tests.yml/badge.svg)](https://github.com/AlCaOV/OOP/actions/workflows/tests.yml)
+[![Manual workflow](https://github.com/AlCaOV/OOP/actions/workflows/manual.yml/badge.svg)](https://github.com/AlCaOV/OOP/actions/workflows/manual.yml)
+
 # Юрій Середній
 **Java Backend Developer** 📍 Львів, Україна | 🎓 Студент 3-го курсу (КН-33), ІТ-коледж Львівської політехніки
 

@@ -1,0 +1,61 @@
+name: Python tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "30 15 * * 3"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Run tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run Python
+        run: python testing/labs/lab_1/app.py
+      - name: Install dependencies
+        working-directory: testing
+        run: |
+          pip install poetry
+          poetry install
+      - name: Lab 1 unittest
+        working-directory: testing/labs/lab_1
+        run: poetry run python -m unittest -v
+      - name: Lab 2 pytest
+        working-directory: testing/labs/lab_2
+        run: poetry run pytest -v
+      - name: Lab 4 integration
+        working-directory: testing/labs/lab_4
+        run: poetry run pytest -v
+
+  coverage:
+    name: Check coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        working-directory: testing
+        run: |
+          pip install poetry
+          poetry install
+      - name: Lab 3 coverage
+        working-directory: testing/labs/lab_3
+        run: poetry run pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: testing/labs/lab_3/coverage.xml
