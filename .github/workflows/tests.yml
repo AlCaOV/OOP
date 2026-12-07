@@ -22,6 +22,9 @@ jobs:
           python-version: "3.13"
       - name: Run Python
         run: python testing/labs/lab_1/app.py
+      - name: Schedule message
+        if: github.event_name == 'schedule'
+        run: echo "Запуск за розкладом"
       - name: Install dependencies
         working-directory: testing
         run: |
